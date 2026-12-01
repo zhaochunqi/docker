@@ -1,7 +1,7 @@
 # 钉死 sdk-go commit，重建可复现；升SDK 时手动改这里（可顺手看 main 上新 provider）
 ARG SDK_REF=59ac7f294e9c5b7fac400c5adbc3777a36cff5a4
 
-FROM golang:1.27-alpine AS server-builder
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS server-builder
 ARG SDK_REF
 RUN apk add --no-cache git \
     && git clone https://github.com/metatube-community/metatube-sdk-go /src \
@@ -13,9 +13,9 @@ WORKDIR /src
 RUN CGO_ENABLED=0 go build -ldflags '-w -s' -tags experimental -trimpath \
     -o /metatube-server ./cmd/server
 
-FROM litestream/litestream:0.5 AS builder
+FROM litestream/litestream:0.5@sha256:513bff62a88fc0c86c73d27333c41c54c89fe890a7c32a551600adff9309b11b AS builder
 
-FROM alpine:latest
+FROM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 RUN apk add --no-cache tini ca-certificates tzdata
 
 COPY --from=server-builder /metatube-server /metatube-server
