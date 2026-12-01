@@ -148,7 +148,6 @@ jobs:
             metatube)              list="metatube" ;;
             new-api)               list="new-api" ;;
             ntfy)                  list="ntfy" ;;
-            freellmapi)            list="freellmapi" ;;
             gatus)                list="gatus" ;;
             snell)                list="snell" ;;
             longmemory)           list="longmemory" ;;
