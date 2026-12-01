@@ -1,15 +1,15 @@
 # Build arguments for metadata
-ARG VERSION="v5.37.0"
+ARG VERSION="v5.37.0@sha256:094eb186e55235db367e90e9d56140e5897b7044c41de23cde4cc18e6da1242e"
 
 # Stage 1: Get Litestream binary
-FROM litestream/litestream:0.5 AS litestream
+FROM litestream/litestream:0.5@sha256:513bff62a88fc0c86c73d27333c41c54c89fe890a7c32a551600adff9309b11b AS litestream
 
 # Stage 2: Official gatus image (scratch-based, only the static binary + CA certs)
 FROM ghcr.io/twin/gatus:${VERSION} AS gatus
 
 # Stage 3: Rebuild on debian-slim (official scratch image has no shell for the
 # entrypoint script), carrying the static gatus binary and litestream.
-FROM debian:bookworm-slim
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
 # CA certificates for TLS (gatus monitoring requests + litestream S3 replication)
 # wget is used by the deployment-side healthcheck

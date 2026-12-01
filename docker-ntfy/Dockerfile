@@ -1,6 +1,6 @@
-FROM litestream/litestream:0.5 AS builder
+FROM litestream/litestream:0.5@sha256:513bff62a88fc0c86c73d27333c41c54c89fe890a7c32a551600adff9309b11b AS builder
 
-FROM binwiederhier/ntfy:v2.38.1
+FROM binwiederhier/ntfy:v2.38.1@sha256:038da2be5e668fee6d36a62884eea48975e1b71c29a56964e5298c1b9165a573
 
 RUN apk add --no-cache tini
 

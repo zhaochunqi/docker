@@ -1,8 +1,8 @@
 # Build arguments for metadata
-ARG VERSION="1.47.0"
+ARG VERSION="1.47.0@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
 
 # Stage 1: Get Litestream binary
-FROM litestream/litestream:0.5 AS builder
+FROM litestream/litestream:0.5@sha256:513bff62a88fc0c86c73d27333c41c54c89fe890a7c32a551600adff9309b11b AS builder
 
 # Stage 2: Main image based on Linkding
 FROM ghcr.io/sissbruecker/linkding:${VERSION}
