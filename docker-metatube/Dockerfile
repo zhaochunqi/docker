@@ -15,7 +15,7 @@ RUN CGO_ENABLED=0 go build -ldflags '-w -s' -tags experimental -trimpath \
 
 FROM litestream/litestream:0.5@sha256:d079dc4d93507f3ac8c7b6a34ede85433056002eacc463f401dc5624e7fff25c AS builder
 
-FROM alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:latest@sha256:00bf191114badd78fb4f7e6bf660e95a73979d7c7dffe2a36b4a089ccbc017c8
 RUN apk add --no-cache tini ca-certificates tzdata
 
 COPY --from=server-builder /metatube-server /metatube-server
