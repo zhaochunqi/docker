@@ -45,7 +45,6 @@ main 分支构建成功后，会把镜像 digest 通过 `repository_dispatch` �
 | `gatus` | `gatus` |
 | `traefik-cert-remover` | `traefik-cert-remover-local`, `traefik-cert-remover-jp`, `traefik-cert-remover-us` |
 | `traefik-cert-dumper` | `traefik-cert-dumper-jp`, `traefik-cert-dumper-us` |
-| `snell` | `snell` |
 | `longmemory` | `longmemory` |
 | `longmemory-dashboard` | `longmemory-dashboard` |
 
