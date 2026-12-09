@@ -5,7 +5,7 @@
 ARG LM_REF=8badf44d48d0d72a07e1ea3daf1ecbd76ae1a357
 
 # Stage 1: Get Litestream binary
-FROM litestream/litestream:0.5@sha256:d079dc4d93507f3ac8c7b6a34ede85433056002eacc463f401dc5624e7fff25c AS litestream
+FROM litestream/litestream:0.5@sha256:476fc859510fdf28362ba41919ac43e74d3a60ece4adba7db188d0e1f534587e AS litestream
 
 # Stage 2: Build the LongMemory tarball from upstream source（上游 Dockerfile build stage 原样）
 FROM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS builder
