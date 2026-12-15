@@ -38,14 +38,10 @@ main 分支构建成功后，会把镜像 digest 通过 `repository_dispatch` �
 
 | 镜像 folder | my-services target(s) |
 | ------------- | ------------------------ |
-| `linkding` | `linkding` |
 | `metatube` | `metatube` |
 | `new-api` | `new-api` |
 | `ntfy` | `ntfy` |
-| `gatus` | `gatus` |
 | `traefik-cert-remover` | `traefik-cert-remover-local`, `traefik-cert-remover-jp`, `traefik-cert-remover-us` |
 | `traefik-cert-dumper` | `traefik-cert-dumper-jp`, `traefik-cert-dumper-us` |
-| `longmemory` | `longmemory` |
-| `longmemory-dashboard` | `longmemory-dashboard` |
 
 本仓库需要配置 secret `MY_SERVICES_DISPATCH_TOKEN`（对 `my-services` 有 `Contents: write` 的 PAT）。不能用默认 `GITHUB_TOKEN`，否则 my-services 侧的 push 不会触发 GitOps 同步。

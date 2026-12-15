@@ -144,13 +144,9 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           case "${{ matrix.folder }}" in
-            linkding)              list="linkding" ;;
             metatube)              list="metatube" ;;
             new-api)               list="new-api" ;;
             ntfy)                  list="ntfy" ;;
-            gatus)                list="gatus" ;;
-            longmemory)           list="longmemory" ;;
-            longmemory-dashboard) list="longmemory-dashboard" ;;
             traefik-cert-remover)  list="traefik-cert-remover" ;;
             traefik-cert-dumper)   list="traefik-cert-dumper" ;;
             *)                     list="" ;;
