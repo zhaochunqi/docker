@@ -2,7 +2,7 @@
 ARG VERSION="v1.0.0-rc.22@sha256:d600f20c2781e1a173c2a02f8c33b0c4b1b4e8e5a8b107bafaf2442ae2c9386c"
 
 # Stage 1: Get Litestream binary
-FROM litestream/litestream:0.5@sha256:476fc859510fdf28362ba41919ac43e74d3a60ece4adba7db188d0e1f534587e AS builder
+FROM litestream/litestream:0.5@sha256:6b1f965e3f8d6bc6b8b6664f956526b340e10b5f7ae04dc2b51c9cbce097d1a1 AS builder
 
 # Stage 2: Main image based on Linkding
 FROM calciumion/new-api:${VERSION}
