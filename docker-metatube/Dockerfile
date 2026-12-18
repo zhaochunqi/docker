@@ -1,7 +1,7 @@
 # 钉死 sdk-go commit，重建可复现；升SDK 时手动改这里（可顺手看 main 上新 provider）
 ARG SDK_REF=59ac7f294e9c5b7fac400c5adbc3777a36cff5a4
 
-FROM golang:1.27-alpine@sha256:5f45016684b61f62471a0fb44e9f5db16a4583df2cd2897c8e601123415c124d AS server-builder
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS server-builder
 ARG SDK_REF
 RUN apk add --no-cache git \
     && git clone https://github.com/metatube-community/metatube-sdk-go /src \
