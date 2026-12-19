@@ -9,7 +9,7 @@ FROM ghcr.io/twin/gatus:${VERSION} AS gatus
 
 # Stage 3: Rebuild on debian-slim (official scratch image has no shell for the
 # entrypoint script), carrying the static gatus binary and litestream.
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # CA certificates for TLS (gatus monitoring requests + litestream S3 replication)
 # wget is used by the deployment-side healthcheck
