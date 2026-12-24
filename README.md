@@ -17,7 +17,6 @@
 | docker-snell | nssurge Snell 代理服务端（v6，构建期从官方 dl.nssurge.com 拉取二进制） | ghcr.io/zhaochunqi/snell |
 | docker-longmemory | LongMemory（Hydrograph）AI agent 记忆引擎，集成 Litestream（源码构建，pin commit） | ghcr.io/zhaochunqi/longmemory |
 | docker-longmemory-dashboard | LongMemory 官方 Next.js dashboard（源码构建，pin commit） | ghcr.io/zhaochunqi/longmemory-dashboard |
-| docker-dsh-relay | DSH Go gateway 的零知识盲中继（dsh-go-relay/1，源码 pin commit） | ghcr.io/zhaochunqi/dsh-relay |
 
 ## 自动构建
 
@@ -44,6 +43,5 @@ main 分支构建成功后，会把镜像 digest 通过 `repository_dispatch` �
 | `ntfy` | `ntfy` |
 | `traefik-cert-remover` | `traefik-cert-remover-local`, `traefik-cert-remover-jp`, `traefik-cert-remover-us` |
 | `traefik-cert-dumper` | `traefik-cert-dumper-jp`, `traefik-cert-dumper-us` |
-| `dsh-relay` | `dsh-relay` |
 
 本仓库需要配置 secret `MY_SERVICES_DISPATCH_TOKEN`（对 `my-services` 有 `Contents: write` 的 PAT）。不能用默认 `GITHUB_TOKEN`，否则 my-services 侧的 push 不会触发 GitOps 同步。

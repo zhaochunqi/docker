@@ -149,7 +149,6 @@ jobs:
             ntfy)                  list="ntfy" ;;
             traefik-cert-remover)  list="traefik-cert-remover" ;;
             traefik-cert-dumper)   list="traefik-cert-dumper" ;;
-            dsh-relay)             list="dsh-relay" ;;
             *)                     list="" ;;
           esac
           echo "list=$list" >> "$GITHUB_OUTPUT"
