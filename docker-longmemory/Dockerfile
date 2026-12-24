@@ -8,7 +8,7 @@ ARG LM_REF=8badf44d48d0d72a07e1ea3daf1ecbd76ae1a357
 FROM litestream/litestream:0.5@sha256:6b1f965e3f8d6bc6b8b6664f956526b340e10b5f7ae04dc2b51c9cbce097d1a1 AS litestream
 
 # Stage 2: Build the LongMemory tarball from upstream source（上游 Dockerfile build stage 原样）
-FROM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS builder
+FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS builder
 ARG LM_REF
 WORKDIR /workspace
 RUN corepack enable
@@ -21,7 +21,7 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm build && pnpm pack --pack-destination /tmp/package
 
 # Stage 3: Runtime image
-FROM node:22.24.0-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 ARG LM_REF
 
 # OCI standard labels
