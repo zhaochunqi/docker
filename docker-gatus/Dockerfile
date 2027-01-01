@@ -2,7 +2,7 @@
 ARG VERSION="v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415"
 
 # Stage 1: Get Litestream binary
-FROM litestream/litestream:0.5@sha256:6b1f965e3f8d6bc6b8b6664f956526b340e10b5f7ae04dc2b51c9cbce097d1a1 AS litestream
+FROM litestream/litestream:0.5@sha256:9993c02646f520be09e2c806b02abd96cd71fa44cfd8b281841d99202373b833 AS litestream
 
 # Stage 2: Official gatus image (scratch-based, only the static binary + CA certs)
 FROM ghcr.io/twin/gatus:${VERSION} AS gatus
