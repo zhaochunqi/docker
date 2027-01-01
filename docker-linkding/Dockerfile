@@ -2,7 +2,7 @@
 ARG VERSION="1.47.0@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522"
 
 # Stage 1: Get Litestream binary
-FROM litestream/litestream:0.5@sha256:6b1f965e3f8d6bc6b8b6664f956526b340e10b5f7ae04dc2b51c9cbce097d1a1 AS builder
+FROM litestream/litestream:0.5@sha256:9993c02646f520be09e2c806b02abd96cd71fa44cfd8b281841d99202373b833 AS builder
 
 # Stage 2: Main image based on Linkding
 FROM ghcr.io/sissbruecker/linkding:${VERSION}
