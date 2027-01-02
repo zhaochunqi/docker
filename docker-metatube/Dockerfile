@@ -1,6 +1,6 @@
 # dev 跟踪上游 main（含 #378 JavBus dv cookie 修复）；官方镜像不带 -tags experimental，
 # 因此 AVBASE / AV-LEAGUE / MadouQu / ThePornDB 不可用。
-FROM ghcr.io/metatube-community/metatube-server:dev@sha256:b47804d784af86372bc76565c45ae648cdd7167fce201e248d01df3ffbe646e6 AS metatube
+FROM ghcr.io/metatube-community/metatube-server:dev@sha256:ae62fe789dc384c57c2c23bf7d537b619d7041043ee261b87f6c1c577e0ba4c9 AS metatube
 
 FROM litestream/litestream:0.5@sha256:9993c02646f520be09e2c806b02abd96cd71fa44cfd8b281841d99202373b833 AS builder
 
