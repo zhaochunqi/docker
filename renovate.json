@@ -7,6 +7,12 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["calciumion/new-api"],
       "ignoreUnstable": false
+    },
+    {
+      "description": "metatube dev image tracks upstream main; review before GitOps deploy",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["/^ghcr\\.io\\/metatube-community\\/metatube-server(:dev)?$/"],
+      "automerge": false
     }
   ]
 }

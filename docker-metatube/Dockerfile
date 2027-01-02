@@ -1,24 +1,13 @@
-# 钉死 sdk-go commit，重建可复现；升SDK 时手动改这里（可顺手看 main 上新 provider）
-ARG SDK_REF=59ac7f294e9c5b7fac400c5adbc3777a36cff5a4
-
-FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS server-builder
-ARG SDK_REF
-RUN apk add --no-cache git \
-    && git clone https://github.com/metatube-community/metatube-sdk-go /src \
-    && cd /src && git checkout ${SDK_REF}
-WORKDIR /src
-# -tags experimental：AVBASE / av-league / madouqu / theporndb 只在 experimental
-# build tag 下注册（engine/register_exp.go），官方镜像不带，所以线上
-# /v1/movies/AVBASE/... 一律 provider not found。
-RUN CGO_ENABLED=0 go build -ldflags '-w -s' -tags experimental -trimpath \
-    -o /metatube-server ./cmd/server
+# dev 跟踪上游 main（含 #378 JavBus dv cookie 修复）；官方镜像不带 -tags experimental，
+# 因此 AVBASE / AV-LEAGUE / MadouQu / ThePornDB 不可用。
+FROM ghcr.io/metatube-community/metatube-server:dev@sha256:b47804d784af86372bc76565c45ae648cdd7167fce201e248d01df3ffbe646e6 AS metatube
 
 FROM litestream/litestream:0.5@sha256:9993c02646f520be09e2c806b02abd96cd71fa44cfd8b281841d99202373b833 AS builder
 
 FROM alpine:latest@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 RUN apk add --no-cache tini ca-certificates tzdata
 
-COPY --from=server-builder /metatube-server /metatube-server
+COPY --from=metatube /metatube-server /metatube-server
 COPY --from=builder /usr/local/bin/litestream /usr/local/bin/litestream
 
 # create folder for litestream
